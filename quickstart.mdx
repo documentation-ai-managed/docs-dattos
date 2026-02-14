@@ -1,0 +1,166 @@
+---
+title: Getting Started with Dattos
+description: Set up your Dattos account and perform your first data reconciliation in minutes to begin processing transactional data efficiently.
+---
+
+## Prerequisites
+
+<Callout kind="info" title="Before You Begin">
+To get started with Dattos, ensure you have:
+- A valid email address for account verification
+- Sample transactional data files (CSV or Excel) ready for upload, such as payment records or invoice ledgers
+- Optional: An `API_KEY` if connecting programmatic data sources
+</Callout>
+
+Dattos processes high-volume transactional data for precise reconciliations, ensuring audit compliance and regulatory controls. This quickstart guides you through account setup to your first reconciliation.
+
+## Create and Verify Your Account
+
+Follow these steps to set up your Dattos account.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit [https://app.dattos.com.br/signup](https://app.dattos.com.br/signup) and enter your email, company name, and password.
+    
+    Select your industry (e.g., Finance, Retail) to tailor the dashboard.
+  </Step>
+  
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification email from Dattos. Click the link to activate your account.
+    
+    <Callout kind="tip">
+      Didn't receive the email? Check spam or resend from the login page.
+    </Callout>
+  </Step>
+  
+  <Step title="Complete Onboarding" icon="check-circle">
+    Log in at [https://app.dattos.com.br](https://app.dattos.com.br). Answer the quick setup questions about your data volume and reconciliation needs.
+  </Step>
+</Steps>
+
+## Connect Your Data Sources
+
+Choose how to bring your transactional data into Dattos. Use file uploads for quick tests or API connectors for production.
+
+<Tabs>
+  <Tab title="File Upload" icon="upload">
+    <Steps>
+      <Step title="Prepare Files">
+        Export your data as CSV. Example structure:
+        
+        ````csv
+        transaction_id,amount,date,source_account,target_account,status
+        TXN001,1500.50,2024-01-15,ACC123,BANK456,pending
+        TXN002,2500.75,2024-01-16,ACC124,BANK457,completed
+        ````
+      </Step>
+      
+      <Step title="Upload">
+        In the dashboard, navigate to **Data Sources** > **Upload Files**. Drag and drop or select your CSV/Excel files.
+        
+        Dattos auto-detects columns for reconciliation matching.
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="API Connector" icon="zap">
+    Generate an `API_KEY` from **Settings** > **Integrations**.
+    
+    <CodeGroup tabs="cURL,Python,JavaScript">
+      ````bash
+      curl -X POST https://api.example.com/v1/sources \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{
+          "name": "Payment Gateway",
+          "type": "api",
+          "config": {"endpoint": "https://your-payments.com/transactions"}
+        }'
+      ````
+      
+      ````python
+      import requests
+      
+      headers = {
+        "Authorization": "Bearer YOUR_API_KEY",
+        "Content-Type": "application/json"
+      }
+      
+      data = {
+        "name": "Payment Gateway",
+        "type": "api",
+        "config": {"endpoint": "https://your-payments.com/transactions"}
+      }
+      
+      response = requests.post("https://api.example.com/v1/sources", headers=headers, json=data)
+      print(response.json())
+      ````
+      
+      ````javascript
+      const response = await fetch('https://api.example.com/v1/sources', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: 'Payment Gateway',
+          type: 'api',
+          config: { endpoint: 'https://your-payments.com/transactions' }
+        })
+      });
+      
+      const result = await response.json();
+      console.log(result);
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Run Your First Reconciliation
+
+With data connected, create and execute a reconciliation job.
+
+<Steps>
+  <Step title="Create Job" icon="plus">
+    Go to **Reconciliations** > **New Job**. Select your source files or connectors.
+    
+    Define matching rules:
+    - Match on `transaction_id` and `amount`
+    - Tolerance: `<1%` for amounts
+  </Step>
+  
+  <Step title="Execute" icon="play">
+    Click **Run Reconciliation**. Processing starts immediately for small datasets (`<10k` rows) or queues for larger volumes.
+  </Step>
+  
+  <Step title="Monitor Progress" icon="activity">
+    View real-time status in the **Jobs** tab. Expect results in minutes.
+  </Step>
+</Steps>
+
+## Access Dashboard and Reports
+
+Your dashboard provides instant insights.
+
+<Columns cols={2}>
+  <Card title="Reconciliation Summary" icon="bar-chart-3" href="#dashboard-summary">
+    Overview of matches, discrepancies, and unmatched records.
+  </Card>
+  
+  <Card title="Audit Trail" icon="file-text" href="#audit-trail">
+    Full traceability for SOX compliance with exportable reports.
+  </Card>
+  
+  <Card title="Alerts & Losses" icon="alert-triangle" href="#alerts">
+    Identify potential losses from unmatched transactions.
+  </Card>
+  
+  <Card title="Export Reports" icon="download" href="#exports">
+    Download CSV/PDF reports for stakeholders.
+  </Card>
+</Columns>
+
+<Callout kind="success" title="Congratulations!">
+You've completed your first Dattos reconciliation. Explore [Authentication](/authentication) for secure API access or the [Introduction](/introduction) for advanced features.
+</Callout>

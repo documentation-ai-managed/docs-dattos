@@ -1,0 +1,97 @@
+---
+title: Introduction to Dattos
+description: Discover Dattos, a SaaS platform for precise reconciliation of high-volume transactional data, ensuring compliance and reducing losses through secure financial controls.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+Dattos is a powerful SaaS platform designed for precise reconciliation of high-volume transactional data. You handle millions of records with accuracy and traceability, meeting strict audit requirements, SOX compliance, and regulatory controls. Dattos reduces financial losses by identifying discrepancies early and providing secure processing workflows trusted by enterprises worldwide.
+
+The platform processes data from diverse sources like payments, invoices, and ledgers. You gain real-time insights, automated matching rules, and comprehensive reporting to streamline your financial operations.
+
+## Key Features
+
+Dattos offers robust tools tailored for financial teams managing complex reconciliations.
+
+<Columns cols={3}>
+  <Card title="Precision Reconciliation" icon="target">
+    Match transactional data across sources with configurable rules supporting fuzzy matching and thresholds.
+  </Card>
+  <Card title="Full Audit Trail" icon="file-text">
+    Track every reconciliation step with immutable logs for SOX compliance and regulatory audits.
+  </Card>
+  <Card title="Scalable Processing" icon="trending-up">
+    Handle high-volume data (>{100}M records/day) with cloud-native architecture and zero downtime.
+  </Card>
+</Columns>
+
+<Columns cols={3}>
+  <Card title="Automated Reporting" icon="bar-chart-3">
+    Generate customizable reports and export to CSV, PDF, or integrate with BI tools.
+  </Card>
+  <Card title="Secure Controls" icon="shield">
+    Role-based access, encryption, and SOC 2 compliance protect your sensitive data.
+  </Card>
+  <Card title="Real-time Monitoring" icon="activity">
+    Dashboards provide live status, alerts, and performance metrics.
+  </Card>
+</Columns>
+
+## Benefits for Your Team
+
+Financial teams using Dattos save hours on manual reconciliations, minimize errors, and accelerate month-end closes. Enterprises like banks and retailers reduce losses by up to 30% through proactive discrepancy detection. You maintain compliance effortlessly while scaling operations without additional headcount.
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account at `https://dashboard.example.com/signup`.
+  </Step>
+  <Step title="Create Project" icon="plus">
+    Navigate to Projects and click "New Project". Enter name and select data sources.
+  </Step>
+  <Step title="Upload Data" icon="upload">
+    Use the dashboard or API to upload CSV/JSON files.
+
+````javascript
+// Example API upload
+const formData = new FormData();
+formData.append('file', yourFile);
+fetch('https://api.example.com/v1/projects/{PROJECT_ID}/uploads', {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_TOKEN}` },
+  body: formData
+});
+````
+  </Step>
+  <Step title="Run Reconciliation" icon="play">
+    Configure matching rules and start processing. View results in real-time.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+    Detailed setup and first reconciliation.
+  </Card>
+  <Card title="Authentication" icon="key" href="/authentication">
+    Secure your API access.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Integrate programmatically.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with releases.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Begin with the Quickstart guide to reconcile your first dataset today.
+</Callout>

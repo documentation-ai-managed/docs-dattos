@@ -1,0 +1,153 @@
+---
+title: Core Features of Dattos
+description: Explore the essential capabilities of Dattos for handling complex reconciliations, including scalability and regulatory compliance tools.
+---
+
+## Overview
+
+Dattos provides robust tools for managing high-volume transactional data reconciliations. You can process millions of records with precision, maintain full traceability for audits, monitor performance in real-time, and ensure compliance with SOX and other regulations. These features help reduce losses and streamline your financial operations.
+
+<Columns cols={2}>
+  <Card title="High-Volume Processing" icon="database" href="#high-volume-processing">
+    Handle millions of transactions efficiently.
+  </Card>
+  <Card title="Traceability & Reporting" icon="file-text" href="#traceability">
+    Generate audit-ready reports instantly.
+  </Card>
+  <Card title="Performance Monitoring" icon="activity" href="#monitoring">
+    Gain visibility into processing pipelines.
+  </Card>
+  <Card title="Regulatory Compliance" icon="shield" href="#compliance">
+    Meet SOX and regulatory requirements.
+  </Card>
+</Columns>
+
+## High-Volume Transactional Data Processing
+
+Process large datasets without performance degradation. Dattos scales automatically to handle peak loads, distributing workloads across clusters.
+
+<Steps>
+  <Step title="Upload Data" icon="upload">
+    Prepare your transactional files in CSV or JSON format.
+
+````bash
+curl -X POST https://api.example.com/v1/reconciliations \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "file=@transactions.csv"
+````
+  </Step>
+  <Step title="Configure Rules" icon="settings">
+    Define matching rules for reconciliation.
+
+````json
+{
+  "rules": [
+    { "field": "transaction_id", "match": "exact" },
+    { "field": "amount", "match": "fuzzy", "threshold": 0.01 }
+  ]
+}
+````
+  </Step>
+  <Step title="Start Processing" icon="play">
+    Trigger the job and monitor progress.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Scale your processing by adjusting cluster size via the dashboard at `https://dashboard.example.com`.
+</Callout>
+
+## Traceability and Audit-Ready Reporting
+
+Every reconciliation step is logged with timestamps and user actions. Generate reports that trace discrepancies back to source data.
+
+<Tabs>
+  <Tab title="Summary Report" icon="bar-chart">
+    Overview of matches, mismatches, and totals.
+
+````json
+{
+  "total_records": 1000000,
+  "matches": 950000,
+  "mismatches": 50000,
+  "report_url": "https://dashboard.example.com/reports/abc123"
+}
+````
+  </Tab>
+  <Tab title="Detailed Trace" icon="search">
+    Line-by-line reconciliation details.
+
+````json
+{
+  "transaction_id": "TXN-456",
+  "source_a": { "amount": 100.00 },
+  "source_b": { "amount": 100.00 },
+  "status": "matched"
+}
+````
+  </Tab>
+</Tabs>
+
+## Performance Monitoring and Visibility
+
+Monitor job queues, processing speeds, and resource usage in real-time. Set alerts for anomalies to prevent delays.
+
+```mermaid
+graph TD
+    A[Data Upload] --> B[Queue]
+    B --> C[Processing Cluster]
+    C --> D[Validation]
+    D --> E[Reports]
+    F[Dashboard] -.-> B
+    F -.-> C
+    F -.-> E
+```
+
+Use the API to fetch metrics:
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+const metrics = await fetch('https://api.example.com/v1/metrics', {
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+});
+```
+```python
+import requests
+response = requests.get('https://api.example.com/v1/metrics',
+                       headers={'Authorization': f'Bearer {YOUR_TOKEN}'})
+```
+</CodeGroup>
+
+## SOX and Regulatory Compliance Workflows
+
+Dattos enforces controls for SOX compliance, including immutable logs and approval workflows. You configure policies to meet specific regulations.
+
+<Expandable title="Advanced Compliance Setup" default-open="false">
+Set up approval gates for high-value reconciliations.
+
+<ParamField path="approval_threshold" param-type="number" required="true">
+Amount above which approval is needed (e.g., 10000).
+</ParamField>
+
+<ParamField header="X-Compliance-User" param-type="string" required="true">
+Approver's user ID.
+</ParamField>
+</Expandable>
+
+<Callout kind="alert">
+Always retain logs for at least 7 years to satisfy SOX requirements. Access them via `https://dashboard.example.com/audit-logs`.
+</Callout>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first reconciliation.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Integrate via API.
+  </Card>
+  <Card title="Support" icon="help-circle" href="/help-center">
+    Get assistance.
+  </Card>
+</Columns>

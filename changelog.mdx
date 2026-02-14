@@ -1,0 +1,156 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features released in Dattos to stay informed on platform enhancements.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+Stay current with Dattos releases to benefit from the latest reconciliation accuracy improvements, new integrations, and performance optimizations for high-volume transactional data.
+</Callout>
+
+Track all Dattos platform changes here. Updates are released monthly, with major versions introducing breaking changes and minor versions adding features and fixes.
+
+| Version | Date       | Type          | Key Changes                  |
+|---------|------------|---------------|------------------------------|
+| v2.1.0  | 2024-11-15 | Feature, Improvement | SOX compliance reports, faster processing |
+| v2.0.0  | 2024-10-20 | Breaking, Feature | New API v2, integration expansions |
+| v1.5.0  | 2024-09-10 | Bugfix, Security | Fixed large dataset crashes, token refresh |
+
+<Update label="2024-11-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added SOX-compliant audit reports with full traceability for regulatory audits
+- Introduced real-time reconciliation dashboard previews for high-volume datasets
+
+## Improvements
+
+- Reduced processing time by 40% for datasets `{>1M}` transactions
+- Enhanced error logging with detailed stack traces for faster debugging
+
+## Bug Fixes
+
+- Resolved intermittent failures in multi-source data matching
+- Fixed export issues with CSV files containing special characters
+
+</Update>
+
+<Update label="2024-10-20" description="v2.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Migrated to API v2 endpoints at `https://api.example.com/v2/reconciliations`
+- Deprecated legacy matching algorithms; update your configurations
+
+## New Features
+
+- Support for new integrations: BTG Pactual, iFood APIs, and Natura ERPs
+- Automated webhook notifications for reconciliation completion
+
+## Improvements
+
+- Dashboard now supports custom filters for transaction volumes `{>500k}` daily
+
+</Update>
+
+<Update label="2024-09-10" description="v1.5.0" tags={["bugfix", "security"]}>
+
+## Bug Fixes
+
+- Fixed memory leaks during high-volume (`{>10M}` records) processing
+- Corrected token expiration handling in long-running jobs
+
+## Security
+
+- Implemented stricter input validation to prevent injection attacks
+- Added rate limiting to API endpoints (`{<100}` requests/minute per key)
+
+</Update>
+
+## Upgrade Process
+
+Follow these steps to upgrade Dattos safely and minimize downtime.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+  Export your current reconciliations and configurations.
+
+  ```
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+    https://api.example.com/v1/export \
+    -o backup.json
+  ```
+
+  </Step>
+  <Step title="Update Client" icon="download">
+
+  <CodeGroup tabs="npm,yarn">
+  ````bash
+  npm install dattos-sdk@latest
+  ````
+  ````bash
+  yarn add dattos-sdk@latest
+  ````
+  </CodeGroup>
+
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+
+  Update deprecated fields in your config file.
+
+  ````json
+  {
+    "apiVersion": "v2",
+    "matchingAlgorithm": "advanced"  // Changed from "legacy"
+  }
+  ````
+
+  </Step>
+  <Step title="Test Reconciliation" icon="play">
+
+  Run a test job with sample data.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Subscribe to our RSS feed at `/changelog.xml` or join the Discord community for instant notifications on new releases.
+</Callout>
+
+## Upcoming Features
+
+<Columns cols={3}>
+  <Card title="AI Matching" icon="zap" href="#ai-matching">
+    Intelligent anomaly detection using machine learning models.
+  </Card>
+  <Card title="Multi-Tenant" icon="users" href="#multi-tenant">
+    Support for enterprise shared environments.
+  </Card>
+  <Card title="Mobile App" icon="smartphone" href="#mobile">
+    On-the-go reconciliation approvals and alerts.
+  </Card>
+</Columns>
+
+## Deprecations
+
+- Legacy API v1 endpoints will be removed in v2.2.0 (2025-01-15)
+- Basic matching mode deprecated; migrate to advanced by end of Q1 2025
+
+<Expandable title="Migration Guide" default-open="false">
+
+Review the full migration details for v2.0.0.
+
+```javascript
+// Old v1 usage
+const result = await dattos.reconcile({ sources: ['bank', 'erp'] });
+
+// New v2 usage
+const result = await dattos.v2.reconcile({
+  sources: ['bank', 'erp'],
+  algorithm: 'advanced'
+});
+```
+
+</Expandable>

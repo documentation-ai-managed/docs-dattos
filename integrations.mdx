@@ -1,0 +1,151 @@
+---
+title: Integrations and Connections
+description: Learn how to connect Dattos with over 2400 systems and file types to streamline your financial data workflows and automate reconciliations.
+---
+
+## Overview
+
+Dattos supports seamless integrations with thousands of third-party systems, enabling you to automate data reconciliation workflows for high-volume transactional data. Connect via APIs, file uploads, or webhooks to import financial records, match transactions, and export reconciled reports. This guide covers setup, configuration, and best practices to ensure secure, efficient connections.
+
+<Columns cols={3}>
+  <Card title="API Integrations" icon="zap" href="#api-integrations">
+    Connect directly to ERPs, CRMs, and payment gateways using REST APIs.
+  </Card>
+  <Card title="File Imports/Exports" icon="upload" href="#file-config">
+    Handle CSV, JSON, XML, and 2400+ file formats for batch processing.
+  </Card>
+  <Card title="Webhooks" icon="bell" href="#webhooks">
+    Receive real-time transaction updates for instant reconciliation.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with our [integration catalog](https://dashboard.example.com/integrations) to find pre-built connectors for popular systems like SAP, QuickBooks, and Stripe.
+</Callout>
+
+## Setting Up Third-Party Integrations
+
+Follow these steps to connect Dattos with external systems.
+
+<Steps>
+  <Step title="Create Integration" icon="plus">
+    Navigate to the Integrations tab in your Dattos dashboard. Click "New Integration" and select your system from the catalog.
+  </Step>
+  <Step title="Authenticate" icon="lock">
+    Provide credentials like API keys or OAuth tokens. Dattos uses OAuth 2.0 for secure authorization.
+  </Step>
+  <Step title="Map Fields" icon="settings">
+    Define data mappings between source fields and Dattos reconciliation schemas.
+  </Step>
+  <Step title="Test Connection" icon="play">
+    Run a test sync to verify data flow. Check logs for any mapping errors.
+  </Step>
+</Steps>
+
+## Configuring File Imports and Exports
+
+Upload files manually or schedule automated imports/exports via SFTP, AWS S3, or direct dashboard uploads.
+
+<Tabs>
+  <Tab title="Import Files" icon="download">
+    Supported formats include CSV, JSON, Excel, and XML. Use the dashboard uploader or API.
+
+    <CodeGroup tabs="cURL,Python">
+      ```bash
+      curl -X POST https://api.example.com/v1/files/import \\
+        -H "Authorization: Bearer YOUR_API_KEY" \\
+        -F "file=@transactions.csv"
+      ```
+      ```python
+      import requests
+
+      url = "https://api.example.com/v1/files/import"
+      headers = {"Authorization": "Bearer YOUR_API_KEY"}
+      files = {"file": open("transactions.csv", "rb")}
+
+      response = requests.post(url, headers=headers, files=files)
+      print(response.json())
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Export Reports" icon="upload">
+    Generate reconciled reports in your preferred format.
+
+    ```javascript
+    // Schedule export via API
+    const response = await fetch("https://api.example.com/v1/files/export", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer YOUR_API_KEY",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        format: "csv",
+        filters: { date_from: "2024-01-01" }
+      })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+<ParamField path="file" param-type="file" required="true">
+  The reconciliation data file (CSV, JSON, XML, up to 1GB).
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authentication.
+</ParamField>
+
+## Using Webhooks for Real-Time Sync
+
+Set up webhooks to push transaction data to Dattos instantly.
+
+```mermaid
+sequenceDiagram
+    External System->>Dattos: POST /webhooks/transactions
+    Dattos->>Dattos: Process & Reconcile
+    Dattos->>External System: 200 OK
+```
+
+<Request tabs="Webhook Payload" show-lines="false">
+  ```json
+  {
+    "event": "transaction.created",
+    "data": {
+      "id": "txn_12345",
+      "amount": 1500.50,
+      "currency": "BRL",
+      "timestamp": "2024-10-15T10:30:00Z"
+    }
+  }
+  ```
+</Request>
+
+Configure your webhook URL in the dashboard: `https://api.example.com/v1/webhooks/ingest`.
+
+## Best Practices for Secure Connections
+
+<ExpandableGroup>
+  <Expandable title="API Security" default-open="true">
+    Rotate API keys regularly and use IP whitelisting. Enable HTTPS only.
+
+    <Callout kind="alert">
+      Never expose `YOUR_API_KEY` in client-side code.
+    </Callout>
+  </Expandable>
+  <Expandable title="Data Mapping Tips">
+    Validate schemas before production syncs to avoid reconciliation errors. Use test environments for initial setups.
+  </Expandable>
+  <Expandable title="Monitoring Integrations">
+    Enable alerts for sync failures. Review audit logs in the dashboard for compliance.
+  </Expandable>
+</ExpandableGroup>
+
+<Columns cols={2}>
+  <Card title="Troubleshooting" icon="help-circle" href="/help-center">
+    Common issues and solutions.
+  </Card>
+  <Card title="API Reference" icon="book-open" href="/api-reference">
+    Full endpoint documentation.
+  </Card>
+</Columns>
